@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class CarMovingScript : MonoBehaviour
@@ -24,5 +25,26 @@ public class CarMovingScript : MonoBehaviour
     private void Move()
     {
         transform.Translate(Vector3.right * Time.deltaTime * _speed);
+    }
+}
+
+
+
+public class Test : MonoBehaviour
+{
+    private TMPro.TextMeshProUGUI m_TextMeshPro;
+
+    private int m_Count = 0;
+
+    private IEnumerator Timer()
+    {
+        m_Count++;
+        m_TextMeshPro.text = m_Count.ToString();
+        yield return new WaitForSeconds(1);
+    }
+
+    private void Start()
+    {
+       StartCoroutine(Timer()); 
     }
 }
